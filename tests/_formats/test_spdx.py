@@ -258,7 +258,9 @@ def test_namespace_without_serial_names_the_content() -> None:
 
 def test_creation_time_without_timestamp_is_the_rendering_time() -> None:
     before = datetime.now(UTC).replace(microsecond=0)
-    created = datetime.fromisoformat(render_spdx(json.loads(_FOREIGN))["creationInfo"]["created"])
+    created = datetime.strptime(
+        render_spdx(json.loads(_FOREIGN))["creationInfo"]["created"], "%Y-%m-%dT%H:%M:%SZ"
+    ).replace(tzinfo=UTC)
     assert before <= created <= datetime.now(UTC)
 
 
